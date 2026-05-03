@@ -1,0 +1,62 @@
+.craftsmanship-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--text-primary);
+}
+
+.craftsmanship-image-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.craftsmanship-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.craftsmanship-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 26, 26, 0.4);
+}
+
+.craftsmanship-text-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.craftsmanship-text {
+  font-size: 5rem;
+  color: var(--bg-primary);
+  line-height: 1.1;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 1024px) {
+  .craftsmanship-text {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .craftsmanship-text {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,143 @@
+.site-footer {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.cta-section {
+  padding: 8rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(245,239,230,0.1);
+}
+
+.cta-title {
+  font-size: 4rem;
+  margin-bottom: 3rem;
+  color: var(--bg-primary);
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.cta-buttons .btn-primary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.cta-buttons .btn-primary:hover {
+  background-color: transparent;
+  color: var(--bg-primary);
+  border-color: var(--bg-primary);
+}
+
+.cta-buttons .btn-secondary:hover {
+  background-color: var(--bg-primary);
+  color: var(--text-primary) !important;
+}
+
+.footer-main {
+  padding: 6rem 5% 4rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+}
+
+.footer-tagline {
+  color: rgba(245,239,230,0.6);
+  font-size: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 6rem;
+}
+
+.link-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.link-group h4 {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--bg-primary);
+  margin-bottom: 1rem;
+}
+
+.link-group a, .link-group span {
+  color: rgba(245,239,230,0.6);
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.link-group a:hover {
+  color: var(--accent-gold);
+}
+
+.footer-bottom {
+  padding: 2rem 5%;
+  border-top: 1px solid rgba(245,239,230,0.1);
+  display: flex;
+  justify-content: space-between;
+  color: rgba(245,239,230,0.4);
+  font-size: 0.875rem;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-legal a {
+  transition: color 0.3s;
+}
+
+.footer-legal a:hover {
+  color: var(--bg-primary);
+}
+
+@media (max-width: 1024px) {
+  .footer-main {
+    flex-direction: column;
+    gap: 4rem;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+    gap: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-title {
+    font-size: 3rem;
+  }
+  .cta-buttons {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 2rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}

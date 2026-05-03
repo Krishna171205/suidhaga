@@ -1,0 +1,24 @@
+.cursor-needle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform-origin: top center;
+  mix-blend-mode: difference;
+}
+
+.cursor-needle svg {
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+}
+
+.cursor-needle.hover svg {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-needle, .cursor-thread-svg {
+    display: none;
+  }
+}
