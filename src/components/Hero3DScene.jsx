@@ -28,10 +28,12 @@ const AbstractThread = () => {
       floatingRange={[-0.2, 0.2]} // Range of y-axis values the object will float within
     >
       <mesh ref={meshRef} position={[0, 0, 0]} scale={1.2}>
-        {/* TorusKnot to simulate a tangled, elegant thread */}
-        <torusKnotGeometry args={[1.5, 0.02, 300, 20, 2, 3]} />
+        {/* Adjusted tube thickness to 0.1 so it's thick but doesn't glitch */}
+        <torusKnotGeometry args={[1.5, 0.1, 300, 32, 2, 3]} />
         <MeshDistortMaterial
           color="#C2A878"
+          emissive="#C2A878" 
+          emissiveIntensity={0.5} // Lowered to prevent white-out blending with background
           envMapIntensity={2}
           clearcoat={1}
           clearcoatRoughness={0.1}
@@ -47,29 +49,31 @@ const AbstractThread = () => {
 
 const Hero3DScene = () => {
   return (
-    <div style={{
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
-      zIndex: 1,
-      pointerEvents: 'none',
-      filter: 'blur(8px)',
-      opacity: 1
-    }}>
+    <div
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100vw',
+        height: '100vh',
+        zIndex: -1,
+        pointerEvents: 'none',
+        filter: 'blur(4px)',
+        opacity: 1, // Increased opacity to make ribbons clearly visible globally
+        transition: 'opacity 0.5s',
+      }}
+    >
       <Canvas
         camera={{ position: [0, 0, 5], fov: 45 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}
+        dpr={[1, 1.5]}
       >
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1} color="#FFF" />
         <directionalLight position={[-10, -10, -5]} intensity={0.5} color="#C2A878" />
 
         <AbstractThread />
-
         <Environment preset="city" />
-        {/* Soft shadow on an invisible ground plane */}
         <ContactShadows position={[0, -2, 0]} opacity={0.4} scale={10} blur={2} far={4} color="#1A1A1A" />
       </Canvas>
     </div>

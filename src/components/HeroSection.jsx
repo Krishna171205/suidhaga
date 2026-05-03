@@ -39,17 +39,17 @@ const HeroSection = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [mouseX, mouseY]);
 
-  const rotateX = useTransform(mouseY, [-0.5, 0.5], [5, -5]);
-  const rotateY = useTransform(mouseX, [-0.5, 0.5], [-5, 5]);
+  const rotateX = useTransform(mouseY, [-0.5, 0.5], [10, -10]);
+  const rotateY = useTransform(mouseX, [-0.5, 0.5], [-10, 10]);
 
   // Staggered 3D text animation
   const textVariants = {
     hidden: { opacity: 0, y: 50, rotateX: -90 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       rotateX: 0,
-      transition: { duration: 1, ease: [0.25, 1, 0.5, 1] } 
+      transition: { duration: 1, ease: [0.25, 1, 0.5, 1] }
     }
   };
 
@@ -63,11 +63,8 @@ const HeroSection = () => {
 
   return (
     <section className="hero-section">
-      {/* The 3D Scene runs in the background */}
-      <Hero3DScene />
-      
       <div className="hero-container container">
-        <motion.div 
+        <motion.div
           className="hero-content"
           variants={containerVariants}
           initial="hidden"
@@ -75,7 +72,7 @@ const HeroSection = () => {
           style={{ perspective: 1000 }} // Enable 3D perspective for child rotations
         >
           <motion.div variants={textVariants} className="brand-logo">SUI Dhaga Global</motion.div>
-          
+
           <h1 className="hero-headline" style={{ perspective: 1000 }}>
             <motion.div variants={textVariants} style={{ transformOrigin: 'bottom' }}>Stitched with</motion.div>
             <motion.div variants={textVariants} className="weaving-text-container">
@@ -95,21 +92,21 @@ const HeroSection = () => {
             </motion.div>
           </h1>
 
-          
+
           <motion.p variants={textVariants} className="hero-subtext">
             Handcrafted by women creating new beginnings.
           </motion.p>
-          
+
           <motion.div variants={textVariants} className="hero-cta-group">
             <button className="btn-primary">Explore Collection</button>
             <button className="btn-secondary">Book Your Fit</button>
           </motion.div>
         </motion.div>
-        
+
         <div className="hero-visual" style={{ perspective: 2000 }}>
-          <motion.div 
+          <motion.div
             className="hero-image-wrapper"
-            style={{ 
+            style={{
               y: y1,
               rotateX,
               rotateY,
@@ -121,8 +118,8 @@ const HeroSection = () => {
           </motion.div>
         </div>
       </div>
-      
-      <motion.div 
+
+      <motion.div
         className="scroll-indicator"
         style={{ opacity }}
         animate={{ y: [0, 10, 0] }}

@@ -1,0 +1,128 @@
+.visionaries-section {
+  background-color: var(--bg-primary);
+  padding: 10rem 0;
+  overflow: hidden;
+}
+
+.visionaries-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+}
+
+.visionaries-image-column {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Organic Pill Frame based on reference site */
+.visionary-pill-frame {
+  width: 80%;
+  aspect-ratio: 2/3;
+  border-radius: 200px 200px 20px 200px; /* Asymmetric organic pill shape */
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 2;
+}
+
+.visionary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) brightness(0.95);
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.visionary-pill-frame:hover .visionary-img {
+  transform: scale(1.05);
+}
+
+.visionary-decoration {
+  position: absolute;
+  bottom: -2rem;
+  left: 0rem;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-gold);
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.visionaries-text-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.visionaries-title {
+  font-size: 4rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 3rem;
+}
+
+.visionaries-quote {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 4rem;
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid var(--accent-gold);
+}
+
+.visionaries-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.profile-name {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.profile-title {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 1024px) {
+  .visionaries-container {
+    grid-template-columns: 1fr;
+    gap: 5rem;
+  }
+  .visionary-pill-frame {
+    width: 60%;
+  }
+  .visionaries-title {
+    font-size: 3rem;
+  }
+  .visionaries-quote {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .visionary-pill-frame {
+    width: 90%;
+    border-radius: 150px 150px 20px 150px;
+  }
+  .visionaries-title {
+    font-size: 2.5rem;
+  }
+  .visionaries-quote {
+    font-size: 1.2rem;
+  }
+}

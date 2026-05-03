@@ -1,83 +1,181 @@
-.showcase-section {
-  position: relative;
-  height: 300vh;
-  background-color: var(--text-primary);
-}
-
-.sticky-container {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
+.collection-section {
+  background-color: var(--bg-primary);
+  padding: 12rem 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
 }
 
-.showcase-scroll-container {
-  display: flex;
-  height: 100%;
-  width: 300vw;
-}
-
-.showcase-panel {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.showcase-image-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.showcase-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(0.7);
-}
-
-.showcase-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, rgba(26,26,26,0.8) 0%, rgba(26,26,26,0) 50%);
-}
-
-.showcase-content {
-  position: relative;
-  z-index: 2;
+.collection-header {
   text-align: center;
-  color: var(--bg-primary);
-  margin-top: 20vh;
+  margin-bottom: 8rem;
 }
 
-.showcase-subtitle {
+.collection-label {
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: var(--accent-gold);
-  margin-bottom: 1rem;
+  display: block;
+  margin-bottom: 2rem;
 }
 
-.showcase-title {
+.collection-main-title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.collection-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10rem;
+}
+
+.collection-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 6rem;
+  padding: 0 5%;
+}
+
+.collection-row.reverse {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+
+.collection-row.reverse .collection-image-wrapper {
+  order: 2;
+}
+
+.collection-row.reverse .collection-text-wrapper {
+  order: 1;
+}
+
+.collection-image-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.collection-image-inner {
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border-radius: 2px;
+}
+
+.collection-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.collection-image-inner:hover .collection-image {
+  transform: scale(1.05);
+}
+
+.collection-text-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.collection-text-content {
+  background-color: var(--white);
+  padding: 5rem 4rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  position: relative;
+  border-radius: 2px;
+}
+
+.collection-row:not(.reverse) .collection-text-content {
+  margin-left: -10rem; /* Overlap image */
+}
+
+.collection-row.reverse .collection-text-content {
+  margin-right: -10rem; /* Overlap image */
+  z-index: 2;
+}
+
+.collection-number {
   font-family: var(--font-serif);
   font-size: 6rem;
+  color: var(--accent-gold);
+  opacity: 0.2;
+  position: absolute;
+  top: -1rem;
+  right: 2rem;
   line-height: 1;
+  pointer-events: none;
+}
+
+.collection-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.collection-title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+}
+
+.collection-desc {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+}
+
+.collection-btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .collection-row, .collection-row.reverse {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .collection-row.reverse .collection-image-wrapper {
+    order: 1;
+  }
+
+  .collection-row.reverse .collection-text-wrapper {
+    order: 2;
+  }
+
+  .collection-row:not(.reverse) .collection-text-content,
+  .collection-row.reverse .collection-text-content {
+    margin: -4rem 2rem 0 2rem;
+  }
+  
+  .collection-main-title {
+    font-size: 3.5rem;
+  }
 }
 
 @media (max-width: 768px) {
-  .showcase-title {
-    font-size: 4rem;
+  .collection-section {
+    padding: 6rem 0;
+  }
+  .collection-grid {
+    gap: 6rem;
+  }
+  .collection-text-content {
+    padding: 3rem 2rem;
+    margin: -3rem 1rem 0 1rem !important;
+  }
+  .collection-title {
+    font-size: 2.2rem;
   }
 }
